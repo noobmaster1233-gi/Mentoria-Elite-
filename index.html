@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria Elite | Áurea Mentoria</title>
+<meta name="description" content="Mentoria Elite: estratégia avançada e direcionamento personalizado para quem já validou a base e quer escalar com precisão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f4d77b;--bg:#080808;--card:#11110f;--text:#f7f3e8;--muted:#aaa497;--line:rgba(212,175,55,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(8,8,8,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:.5px}.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;color:#d1cdc3;font-size:14px}
+nav a:hover{color:var(--gold2)}
+.btn{border:0;border-radius:10px;padding:13px 19px;cursor:pointer;font-weight:700;transition:.2s;display:inline-block}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,175,55,.18)}
+.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.full{width:100%;text-align:center}
+
+/* HERO */
+.hero{min-height:720px;padding-top:150px;display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;background:radial-gradient(circle at 80% 25%,rgba(212,175,55,.15),transparent 38%),linear-gradient(180deg,#0b0b0a,#080808)}
+.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+h1,h2,h3{font-family:"Playfair Display",serif}
+h1{font-size:clamp(44px,5.6vw,72px);line-height:1.06;max-width:680px}
+h1 em{color:var(--gold2);font-style:normal}
+.hero p{color:var(--muted);font-size:18px;max-width:560px;margin:24px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;margin-top:40px}
+.stat strong{font-size:26px;color:var(--gold2);display:block}.stat span{color:var(--muted);font-size:13px}
+
+/* Visual lateral (signature element) */
+.elite-visual{position:relative;height:520px;border:1px solid rgba(244,215,123,.4);border-radius:24px;background:linear-gradient(160deg,#161409,#0b0b0a);overflow:hidden;padding:38px 34px;display:flex;flex-direction:column;justify-content:space-between}
+.elite-visual:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(244,215,123,.10),transparent 45%)}
+.elite-visual .tag{position:relative;color:var(--gold2);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.elite-visual .rtitle{position:relative;font-family:"Playfair Display",serif;font-size:23px;margin-bottom:10px}
+.elite-visual .rdesc{position:relative;color:var(--muted);font-size:14px;max-width:340px}
+.levelbar{position:relative;margin-top:30px}
+.levelbar .lrow{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);padding:12px 0;border-top:1px solid var(--line)}
+.levelbar .lrow:last-child{border-bottom:1px solid var(--line)}
+.levelbar .lrow span.name{color:#d7d2c7}
+.levelbar .lrow.active span.name{color:var(--gold2);font-weight:700}
+.levelbar .lrow .mark{width:8px;height:8px;border-radius:50%;background:#3a3626}
+.levelbar .lrow.active .mark{background:var(--gold2)}
+.elite-visual .quote{position:relative;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);font-family:"Playfair Display",serif;font-size:19px;color:var(--text)}
+
+section{padding:100px 0}
+.section-head{max-width:650px;margin-bottom:45px}
+.section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.section-head h2{font-size:44px;line-height:1.12;margin-bottom:14px}.section-head p{color:var(--muted)}
+
+/* Para quem é */
+.forwho{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.forwho .box{border:1px solid var(--line);border-radius:18px;padding:30px}
+.forwho .box.yes{background:linear-gradient(145deg,#17150d,#0e0e0d);border-color:rgba(244,215,123,.3)}
+.forwho .box.no{background:linear-gradient(145deg,#121210,#0c0c0b);opacity:.85}
+.forwho h3{font-size:20px;margin-bottom:16px;color:var(--gold2)}
+.forwho .box.no h3{color:#a89f8d}
+.forwho ul{list-style:none}
+.forwho li{font-size:14.5px;color:#d7d2c7;margin:12px 0;padding-left:22px;position:relative}
+.forwho .box.yes li:before{content:"✓";color:var(--gold2);position:absolute;left:0;font-weight:700}
+.forwho .box.no li:before{content:"—";color:#75705f;position:absolute;left:0}
+
+/* Entregas / grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#151512,#0e0e0d);border:1px solid var(--line);border-radius:18px;padding:32px}
+.card.gold-border{border-color:rgba(244,215,123,.35)}
+.card .num{font-family:"Playfair Display",serif;font-size:15px;color:var(--gold2);letter-spacing:2px;margin-bottom:16px}
+.card h3{font-size:23px;margin-bottom:10px}.card p{color:var(--muted);font-size:15px}
+
+/* Método / passos */
+.steps{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.step{display:grid;grid-template-columns:90px 1fr;gap:26px;padding:30px 34px;align-items:start}
+.step + .step{border-top:1px solid var(--line)}
+.step .snum{font-family:"Playfair Display",serif;font-size:34px;color:var(--gold2);opacity:.8}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px;max-width:640px}
+
+/* Oferta */
+.offer{background:linear-gradient(135deg,#18150c,#0c0c0b);border:1px solid rgba(244,215,123,.4);border-radius:25px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.offer-tag{color:var(--gold2);font-size:11px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+ul.offer-list{list-style:none;margin:20px 0}.offer-list li{margin:10px 0;color:#d7d2c7;font-size:14.5px}.offer-list li:before{content:"✓";color:var(--gold2);margin-right:10px}
+.offer-cta{text-align:center;min-width:260px}
+.offer-note{color:#8b8574;font-size:12px;margin-top:12px}
+
+footer{padding:35px 0;border-top:1px solid #1e1e1a;color:#777;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:120px}.elite-visual{height:auto}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.forwho{grid-template-columns:1fr}.offer{grid-template-columns:1fr;text-align:center}.offer-cta{margin:auto}.step{grid-template-columns:1fr}.stats{gap:15px}.section-head h2{font-size:34px}}
+@media(max-width:800px){nav{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="container nav">
+<a class="logo" href="#">ÁUREA<span>.</span></a>
+<nav><a href="#entregas">O que você recebe</a><a href="#metodo">Como funciona</a><a href="#oferta">Investimento</a></nav>
+</div></header>
+
+<main>
+
+<section class="hero"><div class="container" style="display:contents">
+<div>
+  <div class="eyebrow">Mentoria Elite</div>
+  <h1>Estratégia avançada. <em>Direcionamento pessoal.</em></h1>
+  <p>Para quem já validou a base do negócio e está pronto para escalar com precisão — com um plano personalizado, análise individual e acompanhamento no mais alto nível.</p>
+  <div class="actions">
+    <a href="#entregas" class="btn btn-outline">Ver o que está incluso</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>05</strong><span>Entregas avançadas</span></div>
+    <div class="stat"><strong>1:1</strong><span>Direcionamento pessoal</span></div>
+    <div class="stat"><strong>1x</strong><span>Pagamento único</span></div>
+  </div>
+</div>
+
+<div class="elite-visual">
+  <div>
+    <div class="tag">Nível mais avançado</div>
+    <div class="rtitle">A jornada completa</div>
+    <div class="rdesc">A Elite reúne tudo dos níveis anteriores e adiciona um plano de crescimento feito sob medida para o seu negócio.</div>
+  </div>
+  <div class="levelbar">
+    <div class="lrow"><span class="name">Essencial</span><span class="mark"></span></div>
+    <div class="lrow"><span class="name">Estratégica</span><span class="mark"></span></div>
+    <div class="lrow active"><span class="name">Elite</span><span class="mark"></span></div>
+  </div>
+  <div class="quote">"Não é mais um plano. É o seu plano."</div>
+</div>
+</div></section>
+
+<section id="paraquem"><div class="container">
+  <div class="section-head"><div class="eyebrow">Para quem é</div><h2>Feita para quem já validou a base.</h2></div>
+  <div class="forwho">
+    <div class="box yes">
+      <h3>Essa mentoria é para você se…</h3>
+      <ul>
+        <li>Já tem uma operação estruturada e uma base comercial em funcionamento</li>
+        <li>Quer um plano de crescimento feito sob medida, não genérico</li>
+        <li>Busca uma análise individual e próxima da sua estratégia</li>
+        <li>Está pronto para estruturar processos de venda mais avançados</li>
+        <li>Quer escalar e expandir com solidez, não no improviso</li>
+      </ul>
+    </div>
+    <div class="box no">
+      <h3>Talvez não seja o momento se…</h3>
+      <ul>
+        <li>Você ainda está estruturando os fundamentos do negócio</li>
+        <li>Ainda não tem uma base comercial em operação</li>
+        <li>Está buscando apenas o primeiro contato com o método</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="entregas"><div class="container">
+  <div class="section-head"><div class="eyebrow">O que você recebe</div><h2>Vai além da estratégia.</h2><p>Cinco entregas avançadas, pensadas para quem já validou a base e quer um direcionamento no mais alto nível.</p></div>
+  <div class="grid3">
+    <div class="card gold-border"><div class="num">01</div><h3>Plano personalizado</h3><p>Construído sob medida para o seu momento e contexto específico — não um modelo genérico.</p></div>
+    <div class="card gold-border"><div class="num">02</div><h3>Análise individual</h3><p>Um olhar próximo e aprofundado sobre o seu negócio, suas decisões e seus próximos passos.</p></div>
+    <div class="card gold-border"><div class="num">03</div><h3>Estrutura avançada de vendas</h3><p>Processos comerciais mais sofisticados, preparados para sustentar operações maiores.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card gold-border"><div class="num">04</div><h3>Plano de escala e expansão</h3><p>Direcionamento claro para crescer com solidez, sem perder consistência.</p></div>
+    <div class="card gold-border"><div class="num">05</div><h3>Conteúdo avançado exclusivo</h3><p>Materiais e aprofundamentos disponíveis apenas neste nível da mentoria.</p></div>
+  </div>
+</div></section>
+
+<section id="metodo"><div class="container">
+  <div class="section-head"><div class="eyebrow">Como funciona</div><h2>Direcionamento no mais alto nível.</h2></div>
+  <div class="steps">
+    <div class="step"><div class="snum">01</div><div><h3>Análise individual</h3><p>Um mergulho no seu negócio, sua operação e sua estratégia atual, para entender exatamente onde estão as oportunidades.</p></div></div>
+    <div class="step"><div class="snum">02</div><div><h3>Plano personalizado</h3><p>Um plano de crescimento desenhado especificamente para o seu contexto — nada de fórmula pronta.</p></div></div>
+    <div class="step"><div class="snum">03</div><div><h3>Estrutura avançada</h3><p>Processos comerciais e de vendas mais sofisticados, prontos para sustentar uma operação maior.</p></div></div>
+    <div class="step"><div class="snum">04</div><div><h3>Escala e expansão</h3><p>Direcionamento contínuo para crescer com solidez, sem perder consistência pelo caminho.</p></div></div>
+  </div>
+</div></section>
+
+<section id="oferta"><div class="container">
+  <div class="section-head center"><div class="eyebrow">Investimento</div><h2>Não é mais um plano. É o seu plano.</h2></div>
+  <div class="offer">
+    <div>
+      <div class="offer-tag">Mentoria Elite</div>
+      <h3 style="font-size:28px;margin-bottom:6px">Direcionamento estratégico personalizado</h3>
+      <p style="color:var(--muted);max-width:520px;margin-top:8px">Para quem já validou sua base e quer acelerar com estratégia avançada, análise personalizada e acompanhamento no mais alto nível.</p>
+      <ul class="offer-list">
+        <li>Tudo da Mentoria Estratégica</li>
+        <li>Plano personalizado de crescimento</li>
+        <li>Análise individual da estratégia</li>
+        <li>Estrutura avançada de vendas</li>
+        <li>Plano de escala e expansão</li>
+        <li>Conteúdo avançado exclusivo</li>
+      </ul>
+    </div>
+    <div class="offer-cta">
+      <div class="offer-note">Acesso imediato após a confirmação do pagamento</div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+  <span>© 2026 Áurea Mentoria. Todos os direitos reservados.</span>
+  <span><a href="index.html" style="color:#999">Ver todas as mentorias</a></span>
+</div></footer>
+
+</body>
+</html>
